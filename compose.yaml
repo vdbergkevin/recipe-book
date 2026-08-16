@@ -1,0 +1,44 @@
+services:
+  recipe-book:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - '3000:3000'
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      PUBLIC_APP_NAME: '${PUBLIC_APP_NAME:-Antojo a la mano}'
+      ORIGIN: '${ORIGIN:-http://localhost:3000}'
+      DATABASE_DIALECT: postgres
+      DATABASE_URL: '${DATABASE_URL:-/app/data/recipes.db}'
+      UPLOAD_DIR: '${UPLOAD_DIR:-/app/data/uploads}'
+      BODY_SIZE_LIMIT: '${BODY_SIZE_LIMIT:-10M}'
+      POSTGRES_HOST: '${POSTGRES_HOST:-postgres}'
+      POSTGRES_PORT: '${POSTGRES_PORT:-5432}'
+      POSTGRES_DB: '${POSTGRES_DB:-antojo}'
+      POSTGRES_USER: '${POSTGRES_USER:-antojo}'
+      POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-change-me}'
+      POSTGRES_SSLMODE: '${POSTGRES_SSLMODE:-disable}'
+    volumes:
+      - ./data:/app/data
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: '${POSTGRES_DB:-antojo}'
+      POSTGRES_USER: '${POSTGRES_USER:-antojo}'
+      POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-change-me}'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

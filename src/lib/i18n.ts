@@ -1,0 +1,521 @@
+import { derived, writable } from 'svelte/store';
+import { appName } from '$lib/config';
+
+export const localeNames = {
+	en: 'English',
+	nl: 'Nederlands',
+	es: 'Español'
+} as const;
+
+export type Locale = keyof typeof localeNames;
+
+const dictionaries = {
+	en: {
+		meta: {
+			brand: appName,
+			siteTitle: `${appName} — recipes worth keeping`,
+			siteDescription: 'A private collection of the food and drinks we love making together.',
+			libraryTitle: `${appName} — recipe library`
+		},
+		nav: {
+			allRecipes: 'All recipes',
+			favourites: 'Favourites',
+			editMode: 'Edit mode',
+			edit: 'Edit'
+		},
+		footer: {
+			tagline: 'Made for the recipes we want to make again.',
+			privacy: 'Private by place, not by password.'
+		},
+		theme: {
+			appearance: 'Appearance',
+			saved: 'Saved on this device',
+			choose: 'Choose a DaisyUI theme'
+		},
+		language: { label: 'Language', choose: 'Choose language' },
+		home: {
+			eyebrow: 'Our shared recipe shelf',
+			headingStart: 'The recipes that',
+			headingMiddle: 'feel like',
+			headingEmphasis: 'home.',
+			intro:
+				'Food we return to, drinks we finally got right, and all the small notes that make them ours.',
+			recipes: 'recipes',
+			toEat: 'to eat',
+			toDrink: 'to drink',
+			collection: 'The collection',
+			prompt: 'What shall we make?',
+			addRecipe: 'Add a recipe',
+			search: 'Search names, categories, ingredients…',
+			all: 'All',
+			food: 'Food',
+			drinks: 'Drinks',
+			filter: 'Filter',
+			allChefs: 'All chefs',
+			sortUpdated: 'Recently updated',
+			sortChef: 'Chef',
+			sortTitle: 'Recipe name',
+			emptyTitle: 'Nothing on that shelf yet',
+			emptyBody: 'Try a broader search or clear the filters.',
+			showEvery: 'Show every recipe'
+		},
+		card: { food: 'food', drink: 'drink', noCook: 'No cook', by: 'by {author}' },
+		recipe: {
+			allRecipes: 'All recipes',
+			print: 'Print',
+			editRecipe: 'Edit recipe',
+			minutesTotal: '{minutes} minutes total',
+			noCooking: 'No cooking needed',
+			whatYouNeed: 'What you’ll need',
+			ingredients: 'Ingredients',
+			originalSource: 'Original source',
+			howItComesTogether: 'How it comes together',
+			method: 'Method',
+			noteNextTime: 'A note for next time',
+			servings: 'Servings',
+			decreaseServings: 'Fewer servings',
+			increaseServings: 'More servings',
+			optional: 'optional',
+			relatedEyebrow: 'Serve it together',
+			relatedHeading: 'Related recipes',
+			byChef: 'By {author}'
+		},
+		form: {
+			basics: 'The basics',
+			basicsHelp: 'Name it, describe it and give it a home in the collection.',
+			photo: 'Recipe photo',
+			photoHelp: 'Add your own photo to make this recipe easy to spot.',
+			choosePhoto: 'Choose a photo',
+			replacePhoto: 'Replace photo',
+			removePhoto: 'Remove photo',
+			photoFormats: 'JPEG, PNG, WebP, AVIF or GIF · max 8 MB',
+			photoPreview: 'Recipe photo preview',
+			name: 'Recipe name',
+			namePlaceholder: 'Lemony roast chicken',
+			author: 'Chefs or creators',
+			authorPlaceholder: 'Kevin, Andrea',
+			country: 'Country',
+			noCountry: 'No country selected',
+			description: 'Short description',
+			descriptionPlaceholder: 'What makes this one worth remembering?',
+			type: 'Type',
+			food: 'Food',
+			drink: 'Drink',
+			category: 'Category',
+			categoryPlaceholder: 'Dinner, baking, cocktail…',
+			prepTime: 'Prep time',
+			cookTime: 'Cook time',
+			minutes: 'minutes',
+			servingsCount: 'Base servings',
+			yield: 'Yield label',
+			yieldPlaceholder: '4 servings or 2 glasses',
+			tags: 'Tags',
+			commaSeparated: 'comma separated',
+			tagsPlaceholder: 'weeknight, spicy, favourite',
+			ingredients: 'Ingredients',
+			ingredientsHelp: 'Choose a common unit or add your own. Empty rows are ignored.',
+			quantity: 'quantity',
+			unit: 'unit',
+			chooseUnit: 'Choose unit',
+			customUnit: 'Other / custom',
+			ingredientName: 'name',
+			ingredientNote: 'note',
+			optionalIngredient: 'Optional',
+			unitPlaceholder: 'tbsp',
+			ingredientPlaceholder: 'olive oil',
+			notePlaceholder: 'finely chopped',
+			removeIngredient: 'Remove ingredient {number}',
+			addIngredient: 'Add ingredient',
+			method: 'Method',
+			methodHelp: 'Keep each instruction focused on one useful step.',
+			step: 'Step {number}',
+			stepPlaceholder: 'Describe what to do…',
+			removeStep: 'Remove step {number}',
+			addStep: 'Add step',
+			goodToKnow: 'Good to know',
+			goodToKnowHelp: 'Optional details for the next time you make it.',
+			sourceLink: 'Source link',
+			optional: 'optional',
+			privateNotes: 'Private notes',
+			notesPlaceholder: 'What would you change next time?',
+			relatedRecipes: 'Related recipes',
+			relatedRecipesHelp:
+				'Link sauces, sides, drinks, or anything else that belongs with this recipe.',
+			draftSaved: 'Draft saved on this device',
+			draftRestored: 'Local draft restored',
+			discardDraft: 'Discard draft',
+			draftPhotoNote: 'Selected photos are not stored in drafts.',
+			cancel: 'Cancel'
+		},
+		newRecipe: {
+			documentTitle: `Add a recipe — ${appName}`,
+			back: 'Recipe library',
+			eyebrow: 'A new keeper',
+			heading: 'Add a recipe',
+			description:
+				'Capture the useful details now. You can always switch on edit mode and refine them later.',
+			save: 'Save recipe'
+		},
+		editRecipe: {
+			documentTitle: `Edit {title} — ${appName}`,
+			back: 'Back to recipe',
+			eyebrow: 'Fine-tune a keeper',
+			heading: 'Edit {title}',
+			description: 'Change anything that will make this recipe more useful next time.',
+			save: 'Save changes',
+			dangerTitle: 'Remove this recipe',
+			dangerDescription:
+				'This permanently removes the recipe, its photo, and its links to other recipes.',
+			delete: 'Delete recipe',
+			deleteConfirm: 'Delete “{title}”? This cannot be undone.'
+		},
+		error: {
+			heading: 'This page isn’t on the table',
+			fallback: 'We could not find what you were looking for.',
+			back: 'Back to the recipes'
+		}
+	},
+	nl: {
+		meta: {
+			brand: appName,
+			siteTitle: `${appName} — recepten om te bewaren`,
+			siteDescription: 'Een privéverzameling van het eten en drinken dat we samen graag maken.',
+			libraryTitle: `${appName} — receptenverzameling`
+		},
+		nav: {
+			allRecipes: 'Alle recepten',
+			favourites: 'Favorieten',
+			editMode: 'Bewerkmodus',
+			edit: 'Bewerk'
+		},
+		footer: {
+			tagline: 'Voor de recepten die we opnieuw willen maken.',
+			privacy: 'Privé door de plek, niet door een wachtwoord.'
+		},
+		theme: {
+			appearance: 'Weergave',
+			saved: 'Opgeslagen op dit apparaat',
+			choose: 'Kies een DaisyUI-thema'
+		},
+		language: { label: 'Taal', choose: 'Kies een taal' },
+		home: {
+			eyebrow: 'Onze gedeelde receptenplank',
+			headingStart: 'De recepten die',
+			headingMiddle: 'voelen als',
+			headingEmphasis: 'thuis.',
+			intro:
+				'Eten waar we naar terugkeren, drankjes die eindelijk precies goed zijn en alle kleine notities die ze van ons maken.',
+			recipes: 'recepten',
+			toEat: 'om te eten',
+			toDrink: 'om te drinken',
+			collection: 'De verzameling',
+			prompt: 'Wat zullen we maken?',
+			addRecipe: 'Recept toevoegen',
+			search: 'Zoek op naam, categorie of ingrediënt…',
+			all: 'Alles',
+			food: 'Eten',
+			drinks: 'Drankjes',
+			filter: 'Filter',
+			allChefs: 'Alle chefs',
+			sortUpdated: 'Recent bijgewerkt',
+			sortChef: 'Chef',
+			sortTitle: 'Receptnaam',
+			emptyTitle: 'Nog niets op die plank',
+			emptyBody: 'Probeer een bredere zoekopdracht of wis de filters.',
+			showEvery: 'Toon alle recepten'
+		},
+		card: { food: 'eten', drink: 'drankje', noCook: 'Niet koken', by: 'door {author}' },
+		recipe: {
+			allRecipes: 'Alle recepten',
+			print: 'Afdrukken',
+			editRecipe: 'Recept bewerken',
+			minutesTotal: '{minutes} minuten totaal',
+			noCooking: 'Koken niet nodig',
+			whatYouNeed: 'Wat je nodig hebt',
+			ingredients: 'Ingrediënten',
+			originalSource: 'Oorspronkelijke bron',
+			howItComesTogether: 'Zo maak je het',
+			method: 'Bereiding',
+			noteNextTime: 'Een notitie voor de volgende keer',
+			servings: 'Porties',
+			decreaseServings: 'Minder porties',
+			increaseServings: 'Meer porties',
+			optional: 'optioneel',
+			relatedEyebrow: 'Serveer het samen',
+			relatedHeading: 'Gerelateerde recepten',
+			byChef: 'Door {author}'
+		},
+		form: {
+			basics: 'De basis',
+			basicsHelp: 'Geef het een naam, beschrijving en plek in de verzameling.',
+			photo: 'Receptfoto',
+			photoHelp: 'Voeg je eigen foto toe zodat je dit recept makkelijk herkent.',
+			choosePhoto: 'Kies een foto',
+			replacePhoto: 'Vervang foto',
+			removePhoto: 'Verwijder foto',
+			photoFormats: 'JPEG, PNG, WebP, AVIF of GIF · max. 8 MB',
+			photoPreview: 'Voorbeeld van receptfoto',
+			name: 'Naam van het recept',
+			namePlaceholder: 'Citroen-kip uit de oven',
+			author: 'Chefs of makers',
+			authorPlaceholder: 'Kevin, Andrea',
+			country: 'Land',
+			noCountry: 'Geen land geselecteerd',
+			description: 'Korte beschrijving',
+			descriptionPlaceholder: 'Waarom wil je dit recept bewaren?',
+			type: 'Type',
+			food: 'Eten',
+			drink: 'Drankje',
+			category: 'Categorie',
+			categoryPlaceholder: 'Avondeten, bakken, cocktail…',
+			prepTime: 'Voorbereiding',
+			cookTime: 'Bereidingstijd',
+			minutes: 'minuten',
+			servingsCount: 'Basisporties',
+			yield: 'Hoeveelheidslabel',
+			yieldPlaceholder: '4 porties of 2 glazen',
+			tags: 'Labels',
+			commaSeparated: 'gescheiden door komma’s',
+			tagsPlaceholder: 'doordeweeks, pittig, favoriet',
+			ingredients: 'Ingrediënten',
+			ingredientsHelp:
+				'Kies een gangbare eenheid of voeg er zelf een toe. Lege regels worden genegeerd.',
+			quantity: 'hoeveelheid',
+			unit: 'eenheid',
+			chooseUnit: 'Kies eenheid',
+			customUnit: 'Anders / eigen',
+			ingredientName: 'ingrediënt',
+			ingredientNote: 'notitie',
+			optionalIngredient: 'Optioneel',
+			unitPlaceholder: 'el',
+			ingredientPlaceholder: 'olijfolie',
+			notePlaceholder: 'fijngehakt',
+			removeIngredient: 'Verwijder ingrediënt {number}',
+			addIngredient: 'Ingrediënt toevoegen',
+			method: 'Bereiding',
+			methodHelp: 'Houd elke instructie gericht op één duidelijke stap.',
+			step: 'Stap {number}',
+			stepPlaceholder: 'Beschrijf wat je moet doen…',
+			removeStep: 'Verwijder stap {number}',
+			addStep: 'Stap toevoegen',
+			goodToKnow: 'Goed om te weten',
+			goodToKnowHelp: 'Optionele details voor de volgende keer.',
+			sourceLink: 'Link naar bron',
+			optional: 'optioneel',
+			privateNotes: 'Privénotities',
+			notesPlaceholder: 'Wat zou je de volgende keer veranderen?',
+			relatedRecipes: 'Gerelateerde recepten',
+			relatedRecipesHelp:
+				'Koppel sauzen, bijgerechten, drankjes of iets anders dat bij dit recept hoort.',
+			draftSaved: 'Concept opgeslagen op dit apparaat',
+			draftRestored: 'Lokaal concept hersteld',
+			discardDraft: 'Concept verwijderen',
+			draftPhotoNote: 'Geselecteerde foto’s worden niet in concepten opgeslagen.',
+			cancel: 'Annuleren'
+		},
+		newRecipe: {
+			documentTitle: `Recept toevoegen — ${appName}`,
+			back: 'Receptenverzameling',
+			eyebrow: 'Een nieuwe blijver',
+			heading: 'Recept toevoegen',
+			description:
+				'Leg nu de nuttige details vast. Je kunt later altijd de bewerkmodus inschakelen om ze aan te passen.',
+			save: 'Recept opslaan'
+		},
+		editRecipe: {
+			documentTitle: `Bewerk {title} — ${appName}`,
+			back: 'Terug naar recept',
+			eyebrow: 'Maak een blijver nog beter',
+			heading: 'Bewerk {title}',
+			description: 'Verander alles wat dit recept de volgende keer nuttiger maakt.',
+			save: 'Wijzigingen opslaan',
+			dangerTitle: 'Verwijder dit recept',
+			dangerDescription:
+				'Dit verwijdert het recept, de foto en de koppelingen met andere recepten permanent.',
+			delete: 'Recept verwijderen',
+			deleteConfirm: '“{title}” verwijderen? Dit kan niet ongedaan worden gemaakt.'
+		},
+		error: {
+			heading: 'Deze pagina staat niet op tafel',
+			fallback: 'We konden niet vinden wat je zocht.',
+			back: 'Terug naar de recepten'
+		}
+	},
+	es: {
+		meta: {
+			brand: appName,
+			siteTitle: `${appName} — recetas para guardar`,
+			siteDescription:
+				'Una colección privada de la comida y las bebidas que nos encanta preparar juntos.',
+			libraryTitle: `${appName} — recetario`
+		},
+		nav: {
+			allRecipes: 'Todas las recetas',
+			favourites: 'Favoritas',
+			editMode: 'Modo edición',
+			edit: 'Editar'
+		},
+		footer: {
+			tagline: 'Para las recetas que queremos volver a preparar.',
+			privacy: 'Privado por ubicación, no por contraseña.'
+		},
+		theme: {
+			appearance: 'Apariencia',
+			saved: 'Guardado en este dispositivo',
+			choose: 'Elige un tema de DaisyUI'
+		},
+		language: { label: 'Idioma', choose: 'Elige un idioma' },
+		home: {
+			eyebrow: 'Nuestro recetario compartido',
+			headingStart: 'Las recetas que',
+			headingMiddle: 'saben a',
+			headingEmphasis: 'hogar.',
+			intro:
+				'Platos a los que volvemos, bebidas que por fin clavamos y todas esas pequeñas notas que las hacen nuestras.',
+			recipes: 'recetas',
+			toEat: 'para comer',
+			toDrink: 'para beber',
+			collection: 'La colección',
+			prompt: '¿Qué preparamos?',
+			addRecipe: 'Añadir receta',
+			search: 'Busca nombres, categorías o ingredientes…',
+			all: 'Todo',
+			food: 'Comida',
+			drinks: 'Bebidas',
+			filter: 'Filtrar',
+			allChefs: 'Todos los chefs',
+			sortUpdated: 'Actualizadas recientemente',
+			sortChef: 'Chef',
+			sortTitle: 'Nombre de receta',
+			emptyTitle: 'Todavía no hay nada en ese estante',
+			emptyBody: 'Prueba una búsqueda más amplia o borra los filtros.',
+			showEvery: 'Mostrar todas las recetas'
+		},
+		card: { food: 'comida', drink: 'bebida', noCook: 'Sin cocinar', by: 'por {author}' },
+		recipe: {
+			allRecipes: 'Todas las recetas',
+			print: 'Imprimir',
+			editRecipe: 'Editar receta',
+			minutesTotal: '{minutes} minutos en total',
+			noCooking: 'No necesita cocción',
+			whatYouNeed: 'Lo que necesitarás',
+			ingredients: 'Ingredientes',
+			originalSource: 'Fuente original',
+			howItComesTogether: 'Cómo se prepara',
+			method: 'Preparación',
+			noteNextTime: 'Una nota para la próxima vez',
+			servings: 'Raciones',
+			decreaseServings: 'Menos raciones',
+			increaseServings: 'Más raciones',
+			optional: 'opcional',
+			relatedEyebrow: 'Sírvelo en conjunto',
+			relatedHeading: 'Recetas relacionadas',
+			byChef: 'Por {author}'
+		},
+		form: {
+			basics: 'Lo básico',
+			basicsHelp: 'Ponle nombre, descríbela y dale un lugar en la colección.',
+			photo: 'Foto de la receta',
+			photoHelp: 'Añade tu propia foto para reconocer fácilmente esta receta.',
+			choosePhoto: 'Elegir una foto',
+			replacePhoto: 'Cambiar foto',
+			removePhoto: 'Eliminar foto',
+			photoFormats: 'JPEG, PNG, WebP, AVIF o GIF · máx. 8 MB',
+			photoPreview: 'Vista previa de la foto',
+			name: 'Nombre de la receta',
+			namePlaceholder: 'Pollo asado con limón',
+			author: 'Chefs o creadores',
+			authorPlaceholder: 'Kevin, Andrea',
+			country: 'País',
+			noCountry: 'Ningún país seleccionado',
+			description: 'Descripción breve',
+			descriptionPlaceholder: '¿Qué hace que merezca la pena recordarla?',
+			type: 'Tipo',
+			food: 'Comida',
+			drink: 'Bebida',
+			category: 'Categoría',
+			categoryPlaceholder: 'Cena, repostería, cóctel…',
+			prepTime: 'Preparación',
+			cookTime: 'Cocción',
+			minutes: 'minutos',
+			servingsCount: 'Raciones base',
+			yield: 'Etiqueta de cantidad',
+			yieldPlaceholder: '4 raciones o 2 vasos',
+			tags: 'Etiquetas',
+			commaSeparated: 'separadas por comas',
+			tagsPlaceholder: 'entre semana, picante, favorita',
+			ingredients: 'Ingredientes',
+			ingredientsHelp: 'Elige una unidad habitual o añade una propia. Las filas vacías se ignoran.',
+			quantity: 'cantidad',
+			unit: 'unidad',
+			chooseUnit: 'Elegir unidad',
+			customUnit: 'Otra / personalizada',
+			ingredientName: 'ingrediente',
+			ingredientNote: 'nota',
+			optionalIngredient: 'Opcional',
+			unitPlaceholder: 'cda',
+			ingredientPlaceholder: 'aceite de oliva',
+			notePlaceholder: 'picado fino',
+			removeIngredient: 'Eliminar ingrediente {number}',
+			addIngredient: 'Añadir ingrediente',
+			method: 'Preparación',
+			methodHelp: 'Haz que cada instrucción se centre en un paso claro.',
+			step: 'Paso {number}',
+			stepPlaceholder: 'Describe qué hay que hacer…',
+			removeStep: 'Eliminar paso {number}',
+			addStep: 'Añadir paso',
+			goodToKnow: 'Conviene saberlo',
+			goodToKnowHelp: 'Detalles opcionales para la próxima vez.',
+			sourceLink: 'Enlace de origen',
+			optional: 'opcional',
+			privateNotes: 'Notas privadas',
+			notesPlaceholder: '¿Qué cambiarías la próxima vez?',
+			relatedRecipes: 'Recetas relacionadas',
+			relatedRecipesHelp:
+				'Enlaza salsas, guarniciones, bebidas o cualquier receta que combine con esta.',
+			draftSaved: 'Borrador guardado en este dispositivo',
+			draftRestored: 'Borrador local restaurado',
+			discardDraft: 'Descartar borrador',
+			draftPhotoNote: 'Las fotos seleccionadas no se guardan en los borradores.',
+			cancel: 'Cancelar'
+		},
+		newRecipe: {
+			documentTitle: `Añadir receta — ${appName}`,
+			back: 'Recetario',
+			eyebrow: 'Una nueva favorita',
+			heading: 'Añadir receta',
+			description:
+				'Guarda ahora los detalles útiles. Siempre podrás activar el modo edición para perfeccionarlos después.',
+			save: 'Guardar receta'
+		},
+		editRecipe: {
+			documentTitle: `Editar {title} — ${appName}`,
+			back: 'Volver a la receta',
+			eyebrow: 'Perfecciona una favorita',
+			heading: 'Editar {title}',
+			description: 'Cambia cualquier cosa que haga más útil esta receta la próxima vez.',
+			save: 'Guardar cambios',
+			dangerTitle: 'Eliminar esta receta',
+			dangerDescription:
+				'Esto elimina permanentemente la receta, su foto y sus vínculos con otras recetas.',
+			delete: 'Eliminar receta',
+			deleteConfirm: '¿Eliminar «{title}»? Esta acción no se puede deshacer.'
+		},
+		error: {
+			heading: 'Esta página no está en la mesa',
+			fallback: 'No pudimos encontrar lo que buscabas.',
+			back: 'Volver a las recetas'
+		}
+	}
+} as const;
+
+export const locale = writable<Locale>('en');
+export const translations = derived(locale, (value) => dictionaries[value]);
+
+export function isLocale(value: string | null): value is Locale {
+	return value === 'en' || value === 'nl' || value === 'es';
+}
+
+export function formatMessage(message: string, values: Record<string, string | number>) {
+	return message.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? `{${key}}`));
+}

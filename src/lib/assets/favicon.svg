@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Antojo a la mano</title>
+  <circle cx="32" cy="32" r="29" fill="#0D2B45" stroke="#F6B019" stroke-width="5"/>
+  <path d="M32 47C24 40 15 34 15 25c0-6 7-10 12-6 2 1 4 4 5 6 1-2 3-5 5-6 5-4 12 0 12 6 0 9-9 15-17 22Z" fill="#EF476F"/>
+  <path d="M13 42c5 0 8 2 11 7-6 1-10-1-11-7Zm38 0c-5 0-8 2-11 7 6 1 10-1 11-7Z" fill="#1FAE9A"/>
+</svg>

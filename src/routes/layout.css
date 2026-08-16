@@ -1,0 +1,425 @@
+@import 'tailwindcss';
+@plugin 'daisyui' {
+	themes: all;
+}
+@plugin 'daisyui/theme' {
+	name: 'antojo';
+	default: true;
+	prefersdark: false;
+	color-scheme: light;
+	--color-base-100: #fff3df;
+	--color-base-200: #f8e3c3;
+	--color-base-300: #e7c69d;
+	--color-base-content: #0d2b45;
+	--color-primary: #ef476f;
+	--color-primary-content: #0d2b45;
+	--color-secondary: #1fae9a;
+	--color-secondary-content: #0d2b45;
+	--color-accent: #f6b019;
+	--color-accent-content: #0d2b45;
+	--color-neutral: #0d2b45;
+	--color-neutral-content: #fff3df;
+	--color-info: #1fae9a;
+	--color-info-content: #0d2b45;
+	--color-success: #2e8b6e;
+	--color-success-content: #fff3df;
+	--color-warning: #f6b019;
+	--color-warning-content: #0d2b45;
+	--color-error: #ef476f;
+	--color-error-content: #0d2b45;
+	--radius-selector: 999px;
+	--radius-field: 0.8rem;
+	--radius-box: 1.25rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+}
+
+:root {
+	--brand-guava: #ef476f;
+	--brand-caribbean: #1fae9a;
+	--brand-mango: #f6b019;
+	--brand-night: #0d2b45;
+	--brand-tropical: #2e8b6e;
+	--brand-papaya: #f26a2e;
+	--brand-coral: #ff6b6b;
+	--brand-cream: #fff3df;
+	--brand-kraft: #c9935b;
+	font-family:
+		Inter,
+		ui-sans-serif,
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		sans-serif;
+	font-synthesis: none;
+}
+
+.brand-mark {
+	background: var(--brand-mango);
+	color: var(--brand-night);
+	box-shadow:
+		0 0 0 2px var(--brand-cream),
+		0 0 0 4px var(--brand-guava);
+}
+
+.brand-wordmark {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.55rem;
+	line-height: 1;
+}
+
+.brand-wordmark small {
+	font-size: 0.72rem;
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	color: var(--brand-cream);
+	text-transform: uppercase;
+}
+
+.brand-letters {
+	display: inline-flex;
+	align-items: center;
+	font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+	font-size: 1.35rem;
+	font-weight: 900;
+	letter-spacing: -0.08em;
+}
+
+.brand-letters span {
+	display: inline-block;
+}
+
+.brand-letter-0,
+.brand-letter-4 {
+	color: var(--brand-guava);
+	transform: rotate(-4deg);
+}
+
+.brand-letter-1,
+.brand-letter-5 {
+	color: var(--brand-caribbean);
+	transform: rotate(3deg);
+}
+
+.brand-letter-2 {
+	color: var(--brand-mango);
+	transform: rotate(-2deg) translateY(-1px);
+}
+
+.brand-letter-3 {
+	color: #f5f0de;
+	transform: rotate(4deg);
+}
+
+.brand-ribbon {
+	background: linear-gradient(
+		90deg,
+		var(--brand-guava) 0 20%,
+		var(--brand-caribbean) 20% 40%,
+		var(--brand-mango) 40% 60%,
+		var(--brand-night) 60% 80%,
+		var(--brand-tropical) 80% 100%
+	);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	min-width: 320px;
+	background: var(--color-base-100);
+}
+
+.font-serif,
+h1,
+h2,
+h3 {
+	font-family: 'Arial Rounded MT Bold', 'Avenir Next', 'Trebuchet MS', sans-serif;
+}
+
+.site-shell {
+	background-image:
+		radial-gradient(
+			circle at 10% 7%,
+			color-mix(in oklab, var(--brand-mango) 12%, transparent) 0 2px,
+			transparent 3px
+		),
+		radial-gradient(
+			circle at 91% 18%,
+			color-mix(in oklab, var(--brand-guava) 10%, transparent) 0 1.5px,
+			transparent 2.5px
+		);
+	background-size:
+		38px 38px,
+		52px 52px;
+}
+
+.antojo-header {
+	border-bottom: 3px solid var(--brand-mango);
+	background: color-mix(in oklab, var(--brand-night) 96%, transparent);
+	color: var(--brand-cream);
+	box-shadow: 0 5px 0 color-mix(in oklab, var(--brand-guava) 65%, transparent);
+}
+
+.antojo-header .btn {
+	border-color: color-mix(in oklab, var(--brand-cream) 22%, transparent);
+	color: var(--brand-cream);
+}
+
+.antojo-header .btn:not(.btn-primary) {
+	background: transparent;
+	box-shadow: none;
+}
+
+.antojo-header .btn:hover {
+	border-color: var(--brand-mango);
+	background: color-mix(in oklab, var(--brand-cream) 12%, transparent);
+}
+
+.antojo-header .btn-primary {
+	border-color: var(--brand-guava);
+	background: var(--brand-guava);
+	color: var(--brand-night);
+}
+
+.antojo-header .dropdown-content {
+	border-color: color-mix(in oklab, var(--brand-night) 35%, var(--brand-cream));
+	background: var(--brand-cream);
+	color: var(--brand-night);
+}
+
+.antojo-header .dropdown-content button {
+	color: var(--brand-night);
+}
+
+.antojo-header .dropdown-content .menu {
+	background: color-mix(in oklab, var(--brand-mango) 13%, var(--brand-cream));
+}
+
+.antojo-header .dropdown-content button:hover,
+.antojo-header .dropdown-content button.active {
+	background: color-mix(in oklab, var(--brand-mango) 28%, var(--brand-cream));
+	color: var(--brand-night);
+}
+
+.antojo-header .dropdown-content p {
+	color: var(--brand-night);
+}
+
+.antojo-header .dropdown-content .opacity-50 {
+	opacity: 0.72;
+}
+
+.antojo-hero {
+	background: linear-gradient(
+		135deg,
+		color-mix(in oklab, var(--color-base-100) 92%, var(--brand-cream)),
+		var(--color-base-100)
+	);
+}
+
+.hero-pattern {
+	opacity: 0.72;
+	background-image:
+		radial-gradient(ellipse at 8% 22%, var(--brand-guava) 0 5px, transparent 6px),
+		radial-gradient(ellipse at 11% 17%, var(--brand-caribbean) 0 4px, transparent 5px),
+		radial-gradient(ellipse at 93% 72%, var(--brand-mango) 0 5px, transparent 6px),
+		radial-gradient(ellipse at 96% 67%, var(--brand-tropical) 0 4px, transparent 5px);
+}
+
+.hero-showcase {
+	width: min(100%, 29rem);
+}
+
+.antojo-seal {
+	margin-inline: auto;
+	display: grid;
+	height: 9rem;
+	width: 9rem;
+	place-items: center;
+	align-content: center;
+	gap: 0.18rem;
+	border: 3px solid var(--brand-night);
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--brand-cream) 92%, white);
+	color: var(--brand-guava);
+	box-shadow:
+		0 0 0 5px color-mix(in oklab, var(--brand-cream) 92%, white),
+		0 0 0 7px var(--brand-night);
+	transform: rotate(3deg);
+}
+
+.antojo-seal span,
+.antojo-seal strong {
+	font-size: 0.62rem;
+	font-weight: 900;
+	letter-spacing: 0.16em;
+	color: var(--brand-night);
+}
+
+.hero-stat,
+.filter-panel,
+.form-section {
+	border: 2px solid color-mix(in oklab, var(--brand-night) 78%, var(--color-base-300));
+}
+
+.hero-stat {
+	box-shadow: 4px 4px 0 var(--brand-night);
+}
+
+.hero-stat-pink {
+	border-top: 7px solid var(--brand-guava);
+}
+
+.hero-stat-teal {
+	border-top: 7px solid var(--brand-caribbean);
+}
+
+.hero-stat-yellow {
+	border-top: 7px solid var(--brand-mango);
+}
+
+.filter-panel {
+	box-shadow: 5px 5px 0 color-mix(in oklab, var(--brand-tropical) 75%, var(--color-base-300));
+}
+
+.recipe-card {
+	border-width: 2px;
+	border-color: color-mix(in oklab, var(--brand-night) 75%, var(--color-base-300));
+	box-shadow: 5px 5px 0 color-mix(in oklab, var(--brand-mango) 70%, var(--color-base-300));
+}
+
+.recipe-card:nth-child(3n + 2) {
+	box-shadow: 5px 5px 0 color-mix(in oklab, var(--brand-caribbean) 70%, var(--color-base-300));
+}
+
+.recipe-card:nth-child(3n) {
+	box-shadow: 5px 5px 0 color-mix(in oklab, var(--brand-guava) 68%, var(--color-base-300));
+}
+
+.recipe-card:hover {
+	box-shadow: 7px 8px 0 color-mix(in oklab, var(--brand-night) 85%, var(--color-base-300));
+}
+
+.antojo-footer {
+	background: var(--brand-night);
+	color: color-mix(in oklab, var(--brand-cream) 75%, transparent);
+}
+
+.antojo-footer .font-serif {
+	color: var(--brand-cream);
+}
+
+button,
+a,
+input,
+textarea {
+	-webkit-tap-highlight-color: transparent;
+}
+
+.form-control {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.label-text {
+	font-size: 0.82rem;
+	font-weight: 750;
+	letter-spacing: 0.02em;
+}
+
+.label-text small {
+	font-weight: 500;
+	color: color-mix(in oklab, var(--color-base-content) 48%, transparent);
+}
+
+.input,
+.textarea {
+	background-color: color-mix(in oklab, var(--color-base-100) 92%, white);
+}
+
+.form-section {
+	border-radius: 1.5rem;
+	background: color-mix(in oklab, var(--color-base-100) 94%, white);
+	padding: clamp(1.25rem, 3vw, 2rem);
+	box-shadow: 5px 5px 0 color-mix(in oklab, var(--brand-mango) 55%, var(--color-base-300));
+}
+
+.section-heading {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+	margin-bottom: 1.75rem;
+}
+
+.section-heading > span {
+	display: grid;
+	height: 2.25rem;
+	width: 2.25rem;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--color-primary) 11%, transparent);
+	font-size: 0.72rem;
+	font-weight: 800;
+	color: var(--color-primary);
+}
+
+.section-heading h2 {
+	font-size: 1.5rem;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.section-heading p {
+	margin-top: 0.35rem;
+	font-size: 0.875rem;
+	color: color-mix(in oklab, var(--color-base-content) 58%, transparent);
+}
+
+.ingredient-row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.field-error {
+	font-size: 0.78rem;
+	font-weight: 650;
+	color: var(--color-error);
+}
+
+@media print {
+	header,
+	footer,
+	.no-print {
+		display: none !important;
+	}
+
+	body,
+	main {
+		background: white !important;
+	}
+}
+
+@media (max-width: 560px) {
+	.brand-wordmark small {
+		display: none;
+	}
+
+	.antojo-seal {
+		height: 7.5rem;
+		width: 7.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
