@@ -37,6 +37,7 @@
 	<RecipeForm
 		recipe={data.recipe}
 		availableRecipes={data.availableRecipes}
+		formAction="?/save"
 		submitLabel={$translations.editRecipe.save}
 		errors={form?.errors}
 	/>

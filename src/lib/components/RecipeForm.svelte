@@ -50,11 +50,13 @@
 	let {
 		recipe = null,
 		availableRecipes = [],
+		formAction,
 		submitLabel,
 		errors = {}
 	}: {
 		recipe?: Recipe | null;
 		availableRecipes?: RecipeSummary[];
+		formAction?: string;
 		submitLabel: string;
 		errors?: Record<string, string[]>;
 	} = $props();
@@ -261,6 +263,7 @@
 <form
 	bind:this={formElement}
 	method="POST"
+	action={formAction}
 	enctype="multipart/form-data"
 	class="space-y-8"
 	use:enhance={enhanceSubmit}

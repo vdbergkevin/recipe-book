@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions: Actions = {
-	default: async ({ params, request }) => {
+	save: async ({ params, request }) => {
 		const recipe = await getRecipe(params.slug);
 		if (!recipe) error(404, 'That recipe is not in the collection.');
 		const form = await request.formData();
